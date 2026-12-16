@@ -1,0 +1,15 @@
+This file defines some rough ideas/problems/solutions for the project (ranked in the order that I thought of them in):
+
+- Website where people publish statistics, location, etc. about homeless dogs. Offering people to take them into their care. New problem, might include brawling with the government. I like this one.
+
+- Traffic problems are everywhere, the problem of fixing them is the problem of figuring out how. It feels impossible to fully eradicate the problem, partly because a web app won't really fix anything.
+
+- A lot of people in Georgia still don't know Georgian. I'm mostly talking about people from other countries. A website for learning Georgian... flashcards because I like them.
+
+- Public transport doesn't really ever work. What about Airbnb but for travelling, hitchhiking-ish? Cheaper than taxi, less safe, more fun? Sounds horrible.
+
+- A website with comparison of different plans from different providers of services. It's not like every service company has a monopoly or something, might not work.
+
+- An up-to-date map/social app for previous, current, and upcoming protests?
+
+The ideas/problems/solutions are constrained by "I encourage you to be creative and choose a meaningful problem whose solution could genuinely benefit people in Georgia" from the email. Otherwise, we could just create "slop".
