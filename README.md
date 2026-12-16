@@ -1,8 +1,7 @@
 <p align="center">
   <img src="logo/master-files/logo-optimized.svg" width="160">
 </p>
-
-<h1 align="center">Awoofle</h1>
+<h3 align="center">Awoofle</h3>
 <p align="center">For shelter-less dogs.</p>
 
 # Group Project for Introduction to Algorithms & Data Structures
