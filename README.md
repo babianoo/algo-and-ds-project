@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="logo/master-files/logo-optimized.svg" width="160">
+</p>
+
+<h1 align="center">Awoofle</h1>
+<p align="center">For shelter-less dogs.</p>
+
 # Group Project for Introduction to Algorithms & Data Structures
 ### Project Idea:
 - Website where people publish **statistics**, **location**, **etc**. about **homeless** dogs. Offering people to take them into their **care**. New problem, might include brawling with the government. I like this one.
