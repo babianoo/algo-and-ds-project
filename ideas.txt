@@ -12,4 +12,8 @@ This file defines some rough ideas/problems/solutions for the project (ranked in
 
 - An up-to-date map/social app for previous, current, and upcoming protests?
 
+- Website for reviewing university instructors, lecturers, staff, school teachers, and environment. Though, things like this exist already, but I think they suck maybe?
+
+- Georgian forums.
+
 The ideas/problems/solutions are constrained by "I encourage you to be creative and choose a meaningful problem whose solution could genuinely benefit people in Georgia" from the email. Otherwise, we could just create "slop".
