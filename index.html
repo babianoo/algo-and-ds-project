@@ -15,6 +15,8 @@
       --mauve: #A6768E;
       --brown: #80664B;
       --cream-light: #F4F2EB;
+      --logo-scale: 1.8;
+      --logo-shift: -4rem;  /* negative = further left */
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,22 +36,39 @@
     }
 
     header {
-      display: flex;
-      justify-content: center;
-      align-items: center;
       height: 74px;
+      flex-shrink: 0;
       background: var(--cream);
       border-bottom: 1px solid var(--charcoal);
     }
 
-    header img {
-      height: 72px;
-      width: auto;
-    }
-
     main {
       flex: 1;
+      min-height: 0;
       background: var(--cream-light);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 2rem 2rem 0;
+      min-height: 0;
+    }
+
+    .logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;            /* scales with the cell */
+      object-position: left bottom;   /* pinned to the bottom-left corner */
+      transform: translateX(var(--logo-shift, 0)) scale(var(--logo-scale, 1));
+      transform-origin: left bottom;  /* grows up and to the right */
+    }
+
+    .brand {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -64,11 +83,14 @@
   </style>
 </head>
 <body>
-  <header>
-    <img src="logo/master-files/logo-optimized.svg" alt="Awoofle logo">
-  </header>
+  <header></header>
   <main>
-    <h1>Awoofle</h1>
+    <div class="logo">
+      <img src="logo/master-files/logo-optimized.svg" alt="Awoofle logo">
+    </div>
+    <div class="brand">
+      <h1>Awoofle</h1>
+    </div>
   </main>
 </body>
 </html>
