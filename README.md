@@ -7,7 +7,7 @@
 
 # Group Project for Introduction to Algorithms & Data Structures
 ### Project Idea:
-- Website where people publish **statistics**, **location**, **etc**. about **homeless** dogs. Offering people to take them into their **care**. New problem, might include brawling with the government. I like this one.
+- Website where people publish **statistics**, **location**, **etc**. about **shelter-less** dogs. Offering people to take them into their **care**. New problem, might include brawling with the government. I like this one.
 
 # Restrictions Imposed By The Required Free Vercel Plan
 A free Vercel account works great for some apps and badly for others:
