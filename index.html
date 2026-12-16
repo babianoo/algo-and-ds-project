@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awoofle</title>
+  <link rel="icon" href="logo/exported/logo-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --charcoal: #23232A;
+      --cream: #E9E6DA;
+      --mauve: #A6768E;
+      --brown: #80664B;
+      --cream-light: #F4F2EB;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--charcoal);
+    }
+
+    ::selection {
+      background: var(--mauve);
+      color: var(--cream);
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 74px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--charcoal);
+    }
+
+    header img {
+      height: 72px;
+      width: auto;
+    }
+
+    main {
+      flex: 1;
+      background: var(--cream-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-family: "Sniglet", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 10vw, 7rem);
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo/master-files/logo-optimized.svg" alt="Awoofle logo">
+  </header>
+  <main>
+    <h1>Awoofle</h1>
+  </main>
+</body>
+</html>
