@@ -70,8 +70,17 @@
 
     .brand {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+    }
+
+    .moto {
+      font-family: "Sniglet", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.75rem);
+      color: var(--mauve);
+      margin-top: 0.5rem;
+      line-height: 1.0;
     }
 
     h1 {
@@ -79,6 +88,7 @@
       font-weight: 400;
       font-size: clamp(3rem, 10vw, 7rem);
       letter-spacing: -0.02em;
+      line-height: 0.8;
     }
   </style>
 </head>
@@ -90,6 +100,7 @@
     </div>
     <div class="brand">
       <h1>Awoofle</h1>
+      <p class="moto">For Shelterless Dogs</p>
     </div>
   </main>
 </body>
