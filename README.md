@@ -40,7 +40,7 @@ Some websites have integration with **Google Maps** or some other service right 
 I think the comments will serve as the **biggest** *description* of each post, so there is no need for a separate *description* section.
 
 ### Database and Storing Information:
-Database ***needed***, **Vercel** = <span style="font-size:1.25em; font-weight:bold; color: red">BIG PROBLEM</span>  
+Database ***needed***, **Vercel** = **BIG PROBLEM!**  
 
 'Tis a **prototype**, feller.
 
