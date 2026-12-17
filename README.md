@@ -63,4 +63,4 @@ Posts, likes and comments only happen when someone makes a request, so nothing h
 Data lives in an outside database and file store (see **Database and Storing Information**), not on Vercel's server.
 
 # Other Ideas
-- See [ideas.txt](ideas.txt) for some other rough outlines for the project.
+- See [ideas.txt](ideas.txt) for some other rough outlines for the project that were not used.
