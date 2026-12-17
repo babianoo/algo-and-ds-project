@@ -16,13 +16,16 @@
       --brown: #80664B;
       --cream-light: #F4F2EB;
       --logo-scale: 1.8;
-      --logo-shift: -4rem;  /* negative = further left */
+      --logo-shift: -2rem;  /* negative = further left */
+      --logo-shift-y: 6rem;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html {
       background: var(--charcoal);
+      scrollbar-color: var(--charcoal) var(--cream);  /* thumb  track */
+      scrollbar-width: thin; 
     }
 
     body {
@@ -58,7 +61,7 @@
       left: 0;
       right: 0;
       top: 100%;                      /* starts right under the header's border */
-      height: 40px;                   /* how far down the darkening reaches */
+      height: 120px;                   /* how far down the darkening reaches */
       background: linear-gradient(rgba(0, 0, 0, 0.25), transparent);
       pointer-events: none;           /* clicks pass through to the page */
     }
@@ -67,7 +70,7 @@
     main {
       height: calc(100vh - 74px);   /* header + main fill the first screen */
       flex-shrink: 0;
-      background: var(--cream-light);
+      background: linear-gradient(to right, var(--cream) 5%, white 67.5%);
       display: grid;
       grid-template-columns: 1fr 2fr;
     }
@@ -77,6 +80,18 @@
       flex-shrink: 0;
       background: var(--charcoal);
       border-top: 4px solid black;
+      position: relative;           /* so ::before is placed relative to this section */
+    }
+
+    .second::before {
+      content: "";                    /* required, or it won't render */
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;                        /* starts at the section's top edge, just under its border */
+      height: 60px;                   /* how far down the darkening reaches */
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.25));
+      pointer-events: none;           /* clicks pass through to the page */
     }
 
     .logo {
@@ -93,7 +108,7 @@
       height: 100%;
       object-fit: contain;            /* scales with the cell */
       object-position: left bottom;   /* pinned to the bottom-left corner */
-      transform: translateX(var(--logo-shift, 0)) scale(var(--logo-scale, 1));
+      transform: translate(var(--logo-shift, 0), var(--logo-shift-y, 0)) scale(var(--logo-scale, 1));
       transform-origin: left bottom;  /* grows up and to the right */
     }
 
@@ -103,6 +118,8 @@
       justify-content: center;
       align-items: center;
       padding-left: 10rem;
+      user-select: none;
+      -webkit-user-select: none;   /* Safari still needs the prefix */
     }
 
     .moto {
