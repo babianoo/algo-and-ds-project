@@ -34,15 +34,19 @@ The most ***liked*** posts will be the most ***visible*** ones.
 ### Map:
 Having said that users can upload a **rough location** for shelterless dogs, how will we have a visibile, usable, clickable map on the website?
 
-Some websites have integration with **Google Maps** or some other service right on the website. Though, I don't know how much **Vercel** will allow this. As a last resort, we'll just add a **visual example image** instead of an actual map. It is just a **prototype**.
+**Vercel** doesn't restrict this at all. A map runs in the visitor's browser, so Vercel isn't involved.
+- **Leaflet** with **OpenStreetMap** is free and needs no API key.
+- The **Google Maps** JavaScript API needs a key and a billing account.
 
 ### Comments:
 I think the comments will serve as the **biggest** *description* of each post, so there is no need for a separate *description* section.
 
 ### Database and Storing Information:
-Database ***needed***, **Vercel** = **BIG PROBLEM!**  
+Vercel's storage marketplace connects free databases in a few clicks:
+- **Neon** or **Supabase** (Postgres) for users, posts, comments and likes.
+- **Vercel Blob** for photos and videos.
 
-'Tis a **prototype**, feller.
+Sign-up can use **Auth.js**, **Clerk** or **Supabase Auth**, which all have free tiers. So Awoofle can be a working app with real users, not just a presentation.
 
 # Restrictions Imposed By The Required Free Vercel Plan
 A free Vercel account works great for some apps and badly for others:
@@ -52,9 +56,11 @@ A free Vercel account works great for some apps and badly for others:
 - You can't set up the server machine yourself, unlike a VPS.
 - Each request has to finish quickly. Long tasks like processing a video will be cut off.
 - You can't upload big files through it.
+- No commercial use. The free plan is for personal, non-commercial projects. A school project is fine.
 
-Because of these restrictions, the app can't really function, at least, with users.
-**Therefore**, it will take on a role of *presentation* instead. If that makes sense.
+None of these restrictions stop the app from working with real users.
+Posts, likes and comments only happen when someone makes a request, so nothing has to run in the background or update live.
+Data lives in an outside database and file store (see **Database and Storing Information**), not on Vercel's server.
 
 # Other Ideas
 - See [ideas.txt](ideas.txt) for some other rough outlines for the project.
