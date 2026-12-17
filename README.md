@@ -1,9 +1,7 @@
 <p align="center">
   <img src="logo/master-files/logo-optimized.svg" width="160">
 </p>
-<h3 style="text-align: center; color: #d891c9;">
-  Awoofle
-</h3>
+<h1 align="center">Awoofle</h1>
 <p align="center">For shelterless dogs.</p>
 
 # Group Project for Introduction to Algorithms & Data Structures
@@ -42,7 +40,8 @@ Some websites have integration with **Google Maps** or some other service right 
 I think the comments will serve as the **biggest** *description* of each post, so there is no need for a separate *description* section.
 
 ### Database and Storing Information:
-Database ***needed***, **Vercel** = <span style="font-size:1.25em; font-weight:bold; color: red">BIG PROBLEM</span>
+Database ***needed***, **Vercel** = <span style="font-size:1.25em; font-weight:bold; color: red">BIG PROBLEM</span>  
+
 'Tis a **prototype**, feller.
 
 # Restrictions Imposed By The Required Free Vercel Plan
