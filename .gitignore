@@ -1,0 +1,6 @@
+# Secret settings (real values). .env.example only lists the names, so it's committed.
+.env*
+!.env.example
+
+# Vercel CLI's local project link
+.vercel
