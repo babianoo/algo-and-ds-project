@@ -82,14 +82,14 @@ Why **one** function instead of one file per endpoint: Vercel turns every `.go` 
 
 ## Step 3: Deploy to Vercel
 
-- [ ] In Vercel, **Add New → Project**, import `babianoo/awoofle`. Framework preset: **Other**. No build command. Output directory: the repo root.
-- [ ] Deploy.
+- [x] In Vercel, **Add New → Project**, import `babianoo/awoofle`. Framework preset: **Other**. No build command. Output directory: the repo root.
+- [x] Deploy. Live at https://awoofle.vercel.app
 
 **Done when:** `https://<project>.vercel.app` shows the landing page and `https://<project>.vercel.app/api/health` shows `{"ok": true}`.
 
 From now on, every push to `main` updates the live site, and a push to any other branch makes a separate **preview** link to try changes on.
 
-> ⚠️ **Check here first:** Vercel's Go support is marked **Beta**, and its docs don't say whether `api/index.go` can import our own packages, or exactly what path Go sees after the rewrite. (The first deploy showed it can't import `internal/...`, hence `pkg/`.) Make the health check also return the path it received (`r.URL.Path`), and confirm both on this first deploy. If the import doesn't work, switch to Vercel's "whole program as one server" mode (`cmd/server/main.go` listening on `PORT`) before writing more code.
+> ⚠️ **Check here first:** Vercel's Go support is marked **Beta**, and its docs don't say whether `api/index.go` can import our own packages, or exactly what path Go sees after the rewrite. (The first deploy showed it can't import `internal/...`, hence `pkg/`. With `pkg/` it works, and Go sees the original path, `/api/health`, after the rewrite. ✅ Checked.) Make the health check also return the path it received (`r.URL.Path`), and confirm both on this first deploy. If the import doesn't work, switch to Vercel's "whole program as one server" mode (`cmd/server/main.go` listening on `PORT`) before writing more code.
 
 ## Step 4: Connect Neon
 
