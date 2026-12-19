@@ -7,28 +7,32 @@ A short plan for getting Awoofle from a landing page to a working app on the fre
 > Can you build a small roadplan using @README.md
 > Leave the undecided things, like the tech stack, marked.
 
-Items marked ❓ **Undecided** still need a decision.
+> Later revised with Opus 5.5 High in a step-by-step conversation that went through and decided each undecided item.
+
+Items marked ❓ **Undecided** still need a decision. Items marked ✅ **Decided** have one. Items marked ⏳ **Revisit later** will probably be needed; decide when we build that part. Items marked 💡 **Optional** are nice-to-haves.
 
 ## Phase 0: Landing page (done)
 - [x] Logo and exported sizes
 - [x] `index.html` with sticky header, Sign up / Log in buttons and a second section
 
 ## Phase 1: Project setup
-- [ ] ❓ **Undecided:** framework. Needs to deploy to Vercel easily (e.g. Next.js). Move the landing page into it
+- [ ] ✅ **Decided:** no framework. Plain HTML/CSS/JS pages (the landing page stays as it is) and a **Go** backend that runs as Vercel server functions in `/api`
 - [ ] Deploy to Vercel from the GitHub repo
-- [ ] ❓ **Undecided:** database, **Neon** or **Supabase** (both free Postgres). Connect it through Vercel's storage marketplace
-- [ ] Connect **Vercel Blob** for photos and videos
-- [ ] Write the database tables: `users`, `posts`, `post_edits`, `comments`, `likes`
+- [ ] ✅ **Decided:** database, **Neon** (free Postgres). Connect it through Vercel's storage marketplace; the Go code talks to it directly. A database file won't work, because Vercel deletes files the app writes
+- [ ] ✅ **Decided:** photo and video storage, **Cloudflare R2**. The Go backend makes one-time upload links with Go's S3 tools. Turn on CORS in R2 so the browser is allowed to upload to it
+- [ ] Write the database tables: `users`, `sessions`, `posts`, `contributions`, `votes` (likes and dislikes), `duplicate_votes`
 
 ## Phase 2: Accounts
-- [ ] ❓ **Undecided:** sign-up provider, **Auth.js**, **Clerk** or **Supabase Auth**
+- [ ] ✅ **Decided:** our own login system in Go. Passwords hashed with bcrypt; after logging in, a random session token is saved in a `sessions` table and in a browser cookie
 - [ ] Sign up and log in with email/username
-- [ ] Only logged-in users can post, edit, comment or like
+- [ ] Only logged-in users can post, add contributions or vote
 
 ## Phase 3: Posts
-- [ ] "New post" form: breed, tendencies, rough location, photo/video, notes
-- [ ] ❓ **Undecided:** exact post title format (breed + location "or something like that")
-- [ ] Upload photos/videos from the browser straight to Vercel Blob (the free plan can't take big files through the server)
+- [ ] "New post" form: nickname and rough location (both required; the location is needed for the "Is this the same dog?" check), breed, tendencies, photo/video, notes
+- [ ] ✅ **Decided:** post title is **nickname + area** ("Buddy near Central Park"). The area name comes from the map pin through OpenStreetMap's free lookup service (Nominatim), looked up once when the post is created. The nickname the poster picked is marked **"first"**
+- [ ] Upload photos/videos from the browser straight to R2, using a one-time upload link from the Go backend (the free plan can't take big files through the server). The page's code uses the link in the background; the user never sees it
+- [ ] Upload UX: show a preview and a progress bar, start uploading as soon as a file is picked, let phones open the camera directly, shrink photos in the browser first, and limit videos (e.g. 30 seconds / 50 MB) with a clear message
+- [ ] ⏳ **Revisit later:** guard against accidental double-posts. Disable the Post button after the first tap, and give each "New post" form a random id (an idempotency key) so the server keeps only one post per id
 - [ ] Post page that shows all of a post's information
 - [ ] Feed page that lists posts
 
@@ -39,15 +43,20 @@ Items marked ❓ **Undecided** still need a decision.
 
 ## Phase 5: Comments and likes
 - [ ] Comments under each post (they act as its description)
-- [ ] Like / unlike posts and comments, one like per user
+- [ ] Like or dislike posts and contributions, one vote per user (it can be changed or taken back)
 
 ## Phase 6: Ranking and user moderation
-- [ ] ❓ **Undecided:** how edits work, e.g. users suggest edits and vote on them instead of changing the post directly
-- [ ] ❓ **Undecided:** scoring algorithm, e.g. likes weighted by age, or the Wilson score
-- [ ] Rank posts and edits by that score, so each post shows its best-rated edits and the feed shows the most-liked posts first
-- [ ] Sort the feed and the map's list by that score
+- [ ] ✅ **Decided:** duplicate posts (different users posting the same dog) are handled the two ways below
+- [ ] "Is this the same dog?" step in the "New post" form: after the pin is placed, show recent posts within ~500 m. "Yes" adds the user's photo, notes and nickname to that post as contributions; "No" creates the post. Find nearby posts with a **grid + hash map**: split the map into ~500 m squares, give each post the key of its square, and only check the user's square and the 8 around it
+- [ ] "Same dog as…" votes: at 3 votes the newer post is merged into the older one (comments, photos and votes move over, one vote per user, and the old link redirects). A "Not the same dog" vote cancels one "same dog" vote
+- [ ] ✅ **Decided:** nobody edits a post. Users add **contributions** to it (comments, nicknames, location, breed, tendencies, photos, notes), and each contribution can be liked or disliked. For one-value parts (nickname, breed, location, notes) the post shows the best-scored one, even at 0 votes; list parts (comments, tendencies, photos) are sorted by score. A contribution is hidden by default once it is **older than 3 days** and has no likes or more dislikes than likes, so new ones get a chance to be seen first; a "Show all" toggle shows everything
+- [ ] ✅ **Decided:** contributions are sorted by the **Wilson score**: from likes and dislikes, how sure we can be that most people like it. Ties go to the earliest, so the "first" nickname wins until another scores higher
+- [ ] ✅ **Decided:** posts in the feed and the map's list are sorted by the **Wilson score** too (**Best**), with a **Newest** tab that sorts them by date for recent sightings
+- [ ] Rank posts and contributions by that score, so each post shows its best-rated contributions and the feed shows the best posts first
+- [ ] Sort the feed and the map's list by that score, with **Best** / **Newest** tabs
 
 ## Phase 7: Polish and presentation
 - [ ] Works on phones
 - [ ] Fill the app with sample posts for the demo
+- [ ] 💡 **Optional:** "Seen together" links between posts, so a group of dogs shows up as a group ("Usually with: Buddy, Rex, Luna")
 - [ ] Explain the data structures and the ranking algorithm in the presentation
