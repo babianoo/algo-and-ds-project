@@ -5,7 +5,7 @@ package handler
 import (
 	"net/http"
 
-	"github.com/babianoo/awoofle/internal/router"
+	"github.com/babianoo/awoofle/pkg/router"
 )
 
 // Handler is the function Vercel calls for each request.

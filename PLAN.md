@@ -20,7 +20,7 @@ The step-by-step plan for Phase 1 of [ROADMAP.md](ROADMAP.md). At the end of Pha
 ├── logo/                 (unchanged)
 ├── api/
 │   └── index.go          the one Vercel function: hands every /api/... request to the router
-├── internal/
+├── pkg/                  (not internal/: Vercel builds the function from outside our module, and Go forbids that from importing internal/)
 │   ├── router/           decides which code handles which path (/api/health, ...)
 │   ├── db/               connects to Neon
 │   └── storage/          makes one-time R2 upload links
@@ -49,7 +49,7 @@ Why **one** function instead of one file per endpoint: Vercel turns every `.go` 
 
 - [x] Install the current Go release (1.26 or later). [Vercel's Go runtime](https://vercel.com/docs/functions/runtimes/go) downloads and caches whichever Go version `go.mod` names (the `go` line, or the `toolchain` line if there is one), so local and Vercel builds use the same version.
 - [x] `go mod init github.com/babianoo/awoofle`
-- [x] `internal/router`: a `http.ServeMux` with one route, `GET /api/health`, which returns `{"ok": true}`.
+- [x] `pkg/router`: a `http.ServeMux` with one route, `GET /api/health`, which returns `{"ok": true}`.
 - [x] `api/index.go`: the only function. It passes every request to the router:
 
   ```go
@@ -58,7 +58,7 @@ Why **one** function instead of one file per endpoint: Vercel turns every `.go` 
   import (
       "net/http"
 
-      "github.com/babianoo/awoofle/internal/router"
+      "github.com/babianoo/awoofle/pkg/router"
   )
 
   func Handler(w http.ResponseWriter, r *http.Request) {
@@ -89,13 +89,13 @@ Why **one** function instead of one file per endpoint: Vercel turns every `.go` 
 
 From now on, every push to `main` updates the live site, and a push to any other branch makes a separate **preview** link to try changes on.
 
-> ⚠️ **Check here first:** Vercel's Go support is marked **Beta**, and its docs don't say whether `api/index.go` can import our own `internal/...` packages, or exactly what path Go sees after the rewrite. Make the health check also return the path it received (`r.URL.Path`), and confirm both on this first deploy. If the import doesn't work, switch to Vercel's "whole program as one server" mode (`cmd/server/main.go` listening on `PORT`) before writing more code.
+> ⚠️ **Check here first:** Vercel's Go support is marked **Beta**, and its docs don't say whether `api/index.go` can import our own packages, or exactly what path Go sees after the rewrite. (The first deploy showed it can't import `internal/...`, hence `pkg/`.) Make the health check also return the path it received (`r.URL.Path`), and confirm both on this first deploy. If the import doesn't work, switch to Vercel's "whole program as one server" mode (`cmd/server/main.go` listening on `PORT`) before writing more code.
 
 ## Step 4: Connect Neon
 
 - [ ] In the Vercel project: **Storage → Create → Neon**, free plan, and connect it to the project. Vercel adds the connection settings (`DATABASE_URL` and others) to the project automatically.
 - [ ] Copy them into `.env.local` for local development, from the dashboard or with `vercel env pull .env.local` if you have the Vercel CLI.
-- [ ] `internal/db`: connect with [pgx](https://github.com/jackc/pgx) (`pgxpool`). Use the **pooled** connection address (the host with `-pooler` in it), because many short-lived functions may connect at once. Keep the pool small (2–4 connections). Create the pool once per function instance and reuse it while the instance is warm.
+- [ ] `pkg/db`: connect with [pgx](https://github.com/jackc/pgx) (`pgxpool`). Use the **pooled** connection address (the host with `-pooler` in it), because many short-lived functions may connect at once. Keep the pool small (2–4 connections). Create the pool once per function instance and reuse it while the instance is warm.
 - [ ] Extend `/api/health` to run `SELECT 1` and report `"db": "ok"`.
 
 **Done when:** `/api/health` reports `"db": "ok"` both locally and on Vercel.
@@ -200,7 +200,7 @@ Notes on the design:
   ```
 
 - [ ] Turn on the bucket's public **r2.dev** address so uploaded files can be viewed. Cloudflare limits how fast it serves files, so it's for development; a custom domain can replace it later.
-- [ ] `internal/storage`: use the [AWS SDK for Go v2](https://github.com/aws/aws-sdk-go-v2) S3 client with region `auto` and endpoint `https://<account-id>.r2.cloudflarestorage.com`. Make one-time upload links with `PresignPutObject`, valid for 10 minutes.
+- [ ] `pkg/storage`: use the [AWS SDK for Go v2](https://github.com/aws/aws-sdk-go-v2) S3 client with region `auto` and endpoint `https://<account-id>.r2.cloudflarestorage.com`. Make one-time upload links with `PresignPutObject`, valid for 10 minutes.
 - [ ] A **temporary** route, `POST /api/uploads/test`, that returns `{ "uploadUrl": ..., "key": ..., "publicUrl": ... }`. Test it with:
 
   ```powershell

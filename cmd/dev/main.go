@@ -17,7 +17,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/babianoo/awoofle/internal/router"
+	"github.com/babianoo/awoofle/pkg/router"
 )
 
 func main() {
